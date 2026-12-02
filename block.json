@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "scroll-snap-gallery/gallery",
+  "version": "1.0.0",
+  "title": "Scroll Snap Gallery",
+  "category": "media",
+  "icon": "images-alt2",
+  "description": "A swipeable image gallery. Swipe on mobile, arrow buttons on desktop. Pick images, or leave empty to use the images attached to the current post.",
+  "keywords": [ "gallery", "slider", "carousel", "swipe", "images" ],
+  "textdomain": "scroll-snap-gallery",
+  "usesContext": [ "postId", "postType" ],
+  "supports": {
+    "html": false,
+    "align": [ "wide", "full" ],
+    "spacing": {
+      "margin": true
+    }
+  },
+  "attributes": {
+    "ids": {
+      "type": "array",
+      "items": { "type": "integer" },
+      "default": []
+    },
+    "imagesToShow": {
+      "type": "integer",
+      "default": 12
+    },
+    "includeFeatured": {
+      "type": "boolean",
+      "default": false
+    },
+    "imageSize": {
+      "type": "string",
+      "default": "large"
+    },
+    "showArrows": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "editorScript": "file:./editor.js",
+  "style": "file:./style.css",
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php"
+}

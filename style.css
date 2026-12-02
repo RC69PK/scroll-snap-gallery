@@ -1,0 +1,152 @@
+/* =====================================================
+   SCROLL SNAP GALLERY  (scroll-snap-gallery/gallery)
+
+   Customise from your theme or Additional CSS by
+   overriding these variables on .ssg-gallery:
+
+   --ssg-gap, --ssg-slide-width, --ssg-height,
+   --ssg-radius, --ssg-arrow-bg, --ssg-arrow-color,
+   --ssg-arrow-size
+===================================================== */
+
+.ssg-gallery {
+	--ssg-gap: 10px;
+	--ssg-slide-width: 85%; /* mobile: 1 full + peek of the next */
+	--ssg-height: 400px;
+	--ssg-radius: 0;
+	--ssg-arrow-bg: #111;
+	--ssg-arrow-color: #fff;
+	--ssg-arrow-size: 48px;
+
+	position: relative;
+	isolation: isolate; /* own stacking context: immune to theme z-index clashes */
+	width: 100%;
+}
+
+.ssg-gallery .ssg-track {
+	width: 100%;
+	overflow-x: auto;
+	overflow-y: hidden;
+	scroll-snap-type: x proximity;
+	overscroll-behavior-x: contain;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: none;
+}
+.ssg-gallery .ssg-track::-webkit-scrollbar {
+	display: none;
+}
+.ssg-gallery .ssg-track:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.ssg-gallery .ssg-slides {
+	display: flex;
+	gap: var(--ssg-gap);
+}
+
+.ssg-gallery .ssg-slide {
+	flex: 0 0 var(--ssg-slide-width);
+	min-width: 0;
+	margin: 0;
+	scroll-snap-align: start;
+}
+
+.ssg-gallery .ssg-slide img {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	height: var(--ssg-height);
+	margin: 0;
+	object-fit: cover;
+	border-radius: var(--ssg-radius);
+	user-select: none;
+	-webkit-user-drag: none;
+}
+
+/* Arrow buttons: hidden on mobile (swipe), and until JS has run. */
+.ssg-gallery .ssg-controls {
+	display: none;
+}
+
+.ssg-gallery .ssg-btn {
+	appearance: none;
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	width: var(--ssg-arrow-size);
+	height: var(--ssg-arrow-size);
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: var(--ssg-arrow-bg);
+	color: var(--ssg-arrow-color);
+	line-height: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.2s ease;
+}
+.ssg-gallery .ssg-prev {
+	inset-inline-start: 16px;
+}
+.ssg-gallery .ssg-next {
+	inset-inline-end: 16px;
+}
+.ssg-gallery .ssg-btn:hover {
+	opacity: 0.88;
+	transform: translateY(-50%) scale(1.04);
+}
+.ssg-gallery .ssg-btn:active {
+	transform: translateY(-50%) scale(0.96);
+}
+.ssg-gallery .ssg-btn:focus-visible {
+	outline: 2px solid var(--ssg-arrow-color);
+	outline-offset: 2px;
+	box-shadow: 0 0 0 4px var(--ssg-arrow-bg);
+}
+.ssg-gallery .ssg-btn[aria-disabled="true"] {
+	opacity: 0.3;
+	cursor: default;
+	transform: translateY(-50%);
+}
+.ssg-gallery .ssg-btn svg {
+	display: block;
+	width: 22px;
+	height: 22px;
+}
+.ssg-gallery:dir(rtl) .ssg-btn svg {
+	transform: scaleX(-1);
+}
+
+@media (min-width: 768px) {
+	.ssg-gallery {
+		--ssg-slide-width: 42%; /* 2 full + peek of the 3rd */
+		--ssg-height: 450px;
+	}
+	.ssg-gallery.ssg-ready:not(.ssg-no-arrows):not(.ssg-single):not(.ssg-no-overflow) .ssg-controls {
+		display: block;
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+		pointer-events: none;
+	}
+	.ssg-gallery .ssg-controls .ssg-btn {
+		pointer-events: auto;
+	}
+}
+
+@media (min-width: 1200px) {
+	.ssg-gallery {
+		--ssg-slide-width: 31%; /* 3 full + peek */
+		--ssg-height: 600px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ssg-gallery .ssg-btn {
+		transition: none;
+	}
+}
